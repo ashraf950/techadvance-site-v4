@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-serif; font-optical-sizing: auto; letter-spacing: -0.02em; }
+  ::selection { background: #E07A5F; color: #fff; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #FBF8F3; }
+  ::-webkit-scrollbar-thumb { background: #E6DCCB; border-radius: 99px; border: 2px solid #FBF8F3; }
+  ::-webkit-scrollbar-thumb:hover { background: #2F6FED; }
+  @media (pointer: fine) { .has-cursor, .has-cursor * { cursor: none !important; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8; }
+  .kicker { @apply inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.18em] text-coral-600; }
+  .field {
+    @apply w-full border-0 border-b border-line bg-transparent px-0 pb-3 pt-7 text-[16px] text-ink outline-none transition-colors duration-300 placeholder:text-transparent focus:border-azure disabled:opacity-60;
+  }
+  .field-label { position: absolute; left: 0; top: 1.6rem; pointer-events: none; font-size: 16px; color: #6E7B8F; transition: all .25s ease; }
+  .field:focus ~ .field-label, .field:not(:placeholder-shown) ~ .field-label { top: .2rem; font-size: 12px; letter-spacing: .04em; }
+  .field:focus ~ .field-label { color: #2F6FED; }
+  .field-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #2F6FED; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+  .field:focus ~ .field-bar { transform: scaleX(1); }
+}
+
+@layer utilities {
+  .grain::before {
+    content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 70; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 8s steps(6) infinite;
+  }
+  .mask-x { mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+  .text-stroke { -webkit-text-stroke: 1.2px #12233D; color: transparent; }
+}
+
+@keyframes grain {
+  0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); }
+  60% { transform: translate(-2%,3%); } 80% { transform: translate(3%,-1%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
